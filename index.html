@@ -89,15 +89,13 @@ section { padding: 64px 22px; }
 .hero { padding-top: 34px; padding-bottom: 40px; }
 .bajada { font-size: 18px; max-width: 580px; margin: 0 auto 16px; }
 .indicacion {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
   font-size: 13px;
   letter-spacing: 0.06em;
   color: var(--topo-texto);
-  margin-bottom: 26px;
+  max-width: 420px;
+  margin: 0 auto 26px;
 }
-.indicacion svg { flex: none; }
+.indicacion svg { display: inline-block; vertical-align: -3px; margin-right: 8px; }
 .video {
   position: relative;
   width: 100%;
@@ -121,15 +119,16 @@ section { padding: 64px 22px; }
   font-family: var(--sans);
   font-weight: 500;
   font-size: 14px;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.13em;
   text-transform: uppercase;
-  padding: 18px 26px;
+  white-space: nowrap;
+  padding: 18px 20px;
   border: 1px solid var(--borgona);
   margin: 30px 0 12px;
   cursor: pointer;
   transition: background-color 220ms var(--suave), border-color 220ms var(--suave), color 220ms var(--suave);
 }
-.boton svg { transition: transform 220ms var(--suave); }
+.boton svg { flex: none; transition: transform 220ms var(--suave); }
 .boton:hover { background: var(--borgona-hondo); border-color: var(--borgona-hondo); }
 .boton:hover svg { transform: translateX(4px); }
 .boton:active { transform: translateY(1px); }
