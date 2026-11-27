@@ -282,11 +282,14 @@ details p { margin: 0 0 22px; max-width: 600px; }
   .boton { font-size: 13px; letter-spacing: 0.08em; padding: 16px 14px; gap: 10px; }
   .boton-fijo .boton { font-size: 12px; }
   .cifra span { font-size: 46px; }
+  .etiqueta { font-size: 12px; letter-spacing: 0.2em; gap: 10px; }
+  .etiqueta::before, .centrado .etiqueta::after, .etiqueta.centrado::after { width: 16px; }
 }
 @media (max-width: 330px) {
   .boton { white-space: normal; text-align: center; line-height: 1.4; }
   .boton svg { display: none; }
-  h1 { font-size: 34px; }
+  h1 { font-size: 32px; }
+  .etiqueta::before, .centrado .etiqueta::after, .etiqueta.centrado::after { display: none; }
 }
 .revelar { animation: aparecer 700ms var(--suave) both; }
 @supports (animation-timeline: view()) {
