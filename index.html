@@ -14,618 +14,712 @@
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
+/* Tokens: paleta del Manual de marca Renacer (lino 60 · borgoña 30 · champán mate 10) */
 :root {
-  color-scheme: light;
   --lino: #F1EBE2;
-  --lino-claro: #F8F4EE;
+  --lino-claro: #FBF8F3;
   --borgona: #5C2E38;
   --borgona-hondo: #4A2430;
+  --borgona-noche: #3B1C25;
   --champan: #B89968;
   --champan-texto: #7D6238;
-  --champan-claro: #CFB68C;
+  --champan-claro: #D3BD96;
   --topo: #8A7D70;
   --topo-texto: #6E6358;
   --rosa: #C9A6A1;
   --tinta: #2B2520;
-  --linea: #DDD3C6;
-  --ancho: 680px;
-  --ancho-amplio: 1040px;
+  --linea: #DED7CC;
+
+  /* Superficies claras (por defecto) */
+  --fondo: var(--lino);
+  --texto: var(--tinta);
+  --texto-suave: var(--topo-texto);
+  --texto-tenue: #7A6E62;
+  --titulo: var(--borgona);
+  --acento: var(--champan-texto);
+  --vidrio: rgba(251, 248, 243, 0.72);
+  --vidrio-2: rgba(255, 255, 255, 0.9);
+  --borde: rgba(138, 125, 112, 0.24);
+  --borde-fuerte: rgba(184, 153, 104, 0.55);
+  --sombra: 0 24px 60px -34px rgba(74, 36, 48, 0.35);
+  --boton-fondo: var(--borgona);
+  --boton-texto: var(--lino);
+  --boton-hover: var(--borgona-hondo);
+
+  --ancho: 700px;
+  --ancho-amplio: 1120px;
   --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --guion: "Pinyon Script", var(--serif);
   --suave: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --radio: 24px;
+}
+/* Superficies borgoña (inverso del manual) */
+.oscuro {
+  --fondo: var(--borgona);
+  --texto: rgba(241, 235, 226, 0.9);
+  --texto-suave: rgba(241, 235, 226, 0.74);
+  --texto-tenue: rgba(241, 235, 226, 0.62);
+  --titulo: var(--lino);
+  --acento: var(--champan-claro);
+  --vidrio: rgba(241, 235, 226, 0.05);
+  --vidrio-2: rgba(241, 235, 226, 0.09);
+  --borde: rgba(211, 189, 150, 0.24);
+  --borde-fuerte: rgba(211, 189, 150, 0.45);
+  --sombra: 0 30px 80px -40px rgba(20, 6, 10, 0.75);
+  --boton-fondo: var(--champan);
+  --boton-texto: var(--tinta);
+  --boton-hover: var(--champan-claro);
+  color-scheme: dark;
+  background:
+    radial-gradient(900px 600px at 50% -10%, rgba(184, 153, 104, 0.16), transparent 70%),
+    radial-gradient(700px 700px at 100% 100%, rgba(59, 28, 37, 0.9), transparent 70%),
+    linear-gradient(180deg, var(--borgona) 0%, var(--borgona-hondo) 100%);
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-body {
-  margin: 0;
-  background: var(--lino);
-  color: var(--tinta);
-  font-family: var(--sans);
-  font-weight: 300;
-  font-size: 17px;
-  line-height: 1.7;
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-}
+body { margin: 0; background: var(--lino); color: var(--tinta); font-family: var(--sans); font-weight: 300; font-size: 17px; line-height: 1.7; overflow-x: hidden; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+section { padding: 76px 22px; position: relative; background-color: var(--fondo); color: var(--texto); }
+.claro-alt { --fondo: var(--lino-claro); }
 img, video { max-width: 100%; display: block; }
 img { height: auto; }
 ::selection { background: var(--borgona); color: var(--lino); }
-h1, h2, h3 { font-family: var(--serif); font-weight: 500; color: var(--borgona); line-height: 1.12; margin: 0 0 18px; text-wrap: balance; letter-spacing: -0.005em; }
-h1 { font-size: clamp(38px, 9vw, 64px); }
-h2 { font-size: clamp(31px, 6.4vw, 46px); }
-h3 { font-size: 23px; margin-bottom: 8px; }
+h1, h2, h3 { font-family: var(--serif); color: var(--titulo); margin: 0 0 18px; text-wrap: balance; }
+h1 { font-weight: 300; font-size: clamp(44px, 10.5vw, 82px); line-height: 1.02; letter-spacing: -0.01em; }
+h2 { font-weight: 400; font-size: clamp(30px, 6.4vw, 50px); line-height: 1.1; text-transform: uppercase; letter-spacing: 0.03em; }
+h3 { font-weight: 500; font-size: 23px; line-height: 1.2; }
 p { margin: 0 0 18px; text-wrap: pretty; }
-strong { font-weight: 500; }
+strong { font-weight: 500; color: var(--titulo); }
 a { color: inherit; }
-:focus-visible { outline: 2px solid var(--borgona); outline-offset: 4px; }
-.banda :focus-visible { outline-color: var(--champan-claro); }
-section { padding: 64px 22px; }
+:focus-visible { outline: 2px solid var(--champan); outline-offset: 4px; border-radius: 6px; }
 .contenedor { max-width: var(--ancho); margin: 0 auto; }
 .amplio { max-width: var(--ancho-amplio); }
 .centrado { text-align: center; }
-.etiqueta {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  font-family: var(--serif);
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: var(--champan-texto);
-  margin-bottom: 16px;
-}
-.etiqueta::before { content: ""; width: 28px; height: 1px; background: currentColor; flex: none; }
-.centrado .etiqueta, .etiqueta.centrado { justify-content: center; }
-.centrado .etiqueta::after, .etiqueta.centrado::after { content: ""; width: 28px; height: 1px; background: currentColor; flex: none; }
-.secundario { color: var(--topo-texto); }
-.pequeno { font-size: 14px; }
-.filete { width: 56px; height: 1px; background: var(--champan); border: 0; margin: 28px auto; }
-.cabecera { padding: 30px 22px 0; text-align: center; }
-.cabecera img { margin: 0 auto; width: 176px; }
-.hero { padding-top: 34px; padding-bottom: 40px; }
-.bajada { font-size: 18px; max-width: 580px; margin: 0 auto 16px; }
-.indicacion {
-  font-size: 13px;
-  letter-spacing: 0.06em;
-  color: var(--topo-texto);
-  max-width: 420px;
-  margin: 0 auto 26px;
-}
-.indicacion svg { display: inline-block; vertical-align: -3px; margin-right: 8px; }
-.video {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  background: var(--borgona);
-  border: 1px solid var(--champan);
-  padding: 6px;
-  box-shadow: 0 30px 60px -30px rgba(74, 36, 48, 0.45);
-}
-.video video { width: 100%; height: 100%; object-fit: cover; background: var(--tinta); }
-.boton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  width: 100%;
-  min-height: 56px;
-  background: var(--borgona);
-  color: var(--lino);
-  text-decoration: none;
-  font-family: var(--sans);
-  font-weight: 500;
-  font-size: 14px;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  padding: 18px 20px;
-  border: 1px solid var(--borgona);
-  margin: 30px 0 12px;
-  cursor: pointer;
-  transition: background-color 220ms var(--suave), border-color 220ms var(--suave), color 220ms var(--suave);
-}
-.boton svg { flex: none; transition: transform 220ms var(--suave); }
-.boton:hover { background: var(--borgona-hondo); border-color: var(--borgona-hondo); }
-.boton:hover svg { transform: translateX(4px); }
-.boton:active { transform: translateY(1px); }
-.nota-boton { text-align: center; font-size: 13px; letter-spacing: 0.04em; color: var(--topo-texto); margin: 0; }
-.con-boton { text-align: center; }
-.reserva { padding-top: 8px; }
-.tarjeta-reserva {
-  background: var(--lino-claro);
-  border: 1px solid var(--linea);
-  padding: 36px 22px 30px;
-  position: relative;
-}
-.tarjeta-reserva::before { content: ""; position: absolute; top: -1px; left: 50%; width: 64px; height: 2px; margin-left: -32px; background: var(--champan); }
-.tarjeta-reserva h2 { margin-bottom: 12px; }
-.formulario {
-  margin: 26px 0 10px;
-  min-height: 240px;
-  border: 1px dashed var(--topo);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--topo-texto);
-  font-size: 14px;
-  letter-spacing: 0.04em;
-  padding: 22px;
-  text-align: center;
-}
-.subtitulo-pasos { margin-top: 64px; }
-.pasos { list-style: none; padding: 0; margin: 28px 0 0; }
-.pasos li { display: flex; gap: 20px; padding: 22px 0; border-top: 1px solid var(--linea); }
-.pasos li:last-child { border-bottom: 1px solid var(--linea); }
-.numero { font-family: var(--serif); font-style: italic; font-size: 44px; line-height: 0.9; color: var(--champan-texto); min-width: 34px; }
-.pasos h3 { font-size: 22px; margin-bottom: 4px; }
-.pasos p { margin: 0; }
-.fondo-claro { background: var(--lino-claro); }
-.frase-central {
-  font-family: var(--serif);
-  font-style: italic;
-  font-weight: 500;
-  font-size: clamp(30px, 7vw, 44px);
-  line-height: 1.18;
-  color: var(--borgona);
-  text-align: center;
-  text-wrap: balance;
-  margin: 44px 0;
-  padding: 34px 0;
-  border-top: 1px solid var(--champan);
-  border-bottom: 1px solid var(--champan);
-}
-.estimulos { list-style: none; padding: 0; margin: 22px 0 30px; counter-reset: estimulo; }
-.estimulos li { counter-increment: estimulo; display: grid; grid-template-columns: 42px 1fr; column-gap: 8px; padding: 18px 0; border-top: 1px solid var(--linea); }
-.estimulos li:last-child { border-bottom: 1px solid var(--linea); }
-.estimulos li::before { content: counter(estimulo, decimal-leading-zero); grid-row: span 2; font-family: var(--serif); font-size: 15px; font-weight: 600; letter-spacing: 0.08em; color: var(--champan-texto); padding-top: 5px; }
-.estimulos strong { display: block; font-family: var(--serif); font-size: 23px; font-weight: 500; color: var(--borgona); line-height: 1.25; margin-bottom: 4px; }
-.banda { background: var(--borgona); color: var(--lino); }
-.banda h2, .banda h3 { color: var(--lino); }
-.banda .etiqueta { color: var(--champan-claro); }
-.banda .secundario { color: var(--rosa); }
-.banda .boton { background: var(--champan); color: var(--tinta); border-color: var(--champan); }
-.banda .boton:hover { background: var(--champan-claro); border-color: var(--champan-claro); }
-.banda .nota-boton { color: var(--rosa); }
-.fases { margin-top: 34px; position: relative; }
-.fase { position: relative; padding: 24px 0 24px 34px; border-top: 1px solid rgba(207, 182, 140, 0.35); }
-.fase:last-child { border-bottom: 1px solid rgba(207, 182, 140, 0.35); }
-.fase::before { content: ""; position: absolute; left: 4px; top: 33px; width: 9px; height: 9px; border: 1px solid var(--champan-claro); border-radius: 50%; }
-.fase:first-child::before { background: var(--champan-claro); }
-.fase .marca { display: block; font-family: var(--serif); font-size: 14px; font-weight: 600; letter-spacing: 0.26em; text-transform: uppercase; color: var(--champan-claro); margin-bottom: 6px; }
-.fase p { margin: 0; color: rgba(241, 235, 226, 0.9); }
-.cierre-fases { margin-top: 30px; }
-.testimonios { display: grid; gap: 18px; margin-top: 34px; }
-.testimonio { position: relative; background: var(--lino-claro); border: 1px solid var(--linea); padding: 44px 24px 26px; margin: 0; }
-.testimonio::before { content: "“"; position: absolute; top: 2px; left: 20px; font-family: var(--serif); font-size: 76px; line-height: 1; color: var(--champan); }
-.testimonio p { font-family: var(--serif); font-size: 22px; line-height: 1.4; color: var(--tinta); margin-bottom: 14px; }
-.testimonio cite { display: block; font-style: normal; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--topo-texto); margin-top: 8px; padding-top: 14px; border-top: 1px solid var(--linea); }
-.cifras { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 38px 0; text-align: center; }
-.cifra { border-top: 1px solid var(--champan); padding-top: 16px; }
-.cifra span { display: block; font-family: var(--serif); font-size: clamp(52px, 13vw, 76px); line-height: 1; color: var(--borgona); }
-.cifra small { display: block; font-size: 13px; line-height: 1.45; color: var(--topo-texto); margin-top: 10px; }
-.listas { display: grid; gap: 34px; margin-top: 28px; }
-.lista { list-style: none; padding: 0; margin: 0; }
-.lista li { padding: 14px 0 14px 34px; border-top: 1px solid var(--linea); position: relative; }
-.lista li:last-child { border-bottom: 1px solid var(--linea); }
-.lista li::before { content: ""; position: absolute; left: 2px; top: 22px; width: 16px; height: 16px; background-repeat: no-repeat; background-size: 16px 16px; }
-.lista-si li::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%237D6238' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8.5l3.2 3L13 4.5'/%3E%3C/svg%3E"); }
-.lista-no li::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%236E6358' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M4 4l8 8M12 4l-8 8'/%3E%3C/svg%3E"); }
-.lista-no li { color: var(--topo-texto); }
-.quien { display: grid; gap: 30px; align-items: center; }
-.retrato { position: relative; max-width: 360px; width: 100%; margin: 0 auto; }
-.retrato::after { content: ""; position: absolute; top: 14px; right: -14px; bottom: -14px; left: 14px; border: 1px solid var(--champan); z-index: 0; }
-.retrato img { position: relative; z-index: 1; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--linea); }
-.firma { font-family: var(--serif); font-style: italic; font-size: 28px; color: var(--borgona); margin: 26px 0 0; line-height: 1.2; }
-.cargo { font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--topo-texto); }
-.preguntas details { border-top: 1px solid var(--linea); }
-.preguntas details:last-of-type { border-bottom: 1px solid var(--linea); }
-details summary {
-  cursor: pointer;
-  list-style: none;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 18px;
-  min-height: 64px;
-  padding: 16px 0;
-  font-family: var(--serif);
-  font-size: 22px;
-  font-weight: 500;
-  color: var(--borgona);
-  line-height: 1.3;
-  transition: color 200ms var(--suave);
-}
-details summary::-webkit-details-marker { display: none; }
-details summary::after {
-  content: "";
-  flex: none;
-  width: 14px;
-  height: 14px;
-  background: linear-gradient(var(--champan-texto), var(--champan-texto)) center / 14px 1.5px no-repeat, linear-gradient(var(--champan-texto), var(--champan-texto)) center / 1.5px 14px no-repeat;
-  transition: transform 260ms var(--suave);
-}
-details[open] summary::after { transform: rotate(45deg); }
-details summary:hover { color: var(--borgona-hondo); }
-details p { margin: 0 0 22px; max-width: 600px; }
-.cierre { padding: 88px 22px 96px; position: relative; overflow: hidden; }
-.cierre::before { content: ""; position: absolute; top: 18px; right: 18px; bottom: 18px; left: 18px; border: 1px solid rgba(207, 182, 140, 0.35); pointer-events: none; }
-.palabra-renacer { font-family: "Pinyon Script", var(--serif); font-size: 68px; line-height: 1.1; color: var(--lino); margin: 0 0 4px; }
-.cierre h2 { font-size: clamp(28px, 6vw, 40px); max-width: 640px; margin-left: auto; margin-right: auto; }
+.secundario { color: var(--texto-suave); }
+.pequeno { font-size: 13px; color: var(--texto-tenue); }
+.etiqueta { display: inline-block; font-family: var(--serif); font-size: 14px; font-weight: 600; letter-spacing: 0.32em; text-transform: uppercase; color: var(--acento); margin-bottom: 16px; }
+.pildora { display: inline-flex; align-items: center; gap: 10px; padding: 7px 16px; border: 1px solid var(--borde-fuerte); border-radius: 999px; background: var(--vidrio); font-family: var(--serif); font-size: 13px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: var(--acento); }
+.pildora i { width: 1px; height: 12px; background: var(--borde-fuerte); }
+.vidrio { background: linear-gradient(160deg, var(--vidrio-2), var(--vidrio) 65%); border: 1px solid var(--borde); border-radius: var(--radio); box-shadow: var(--sombra); }
+.oscuro .vidrio { box-shadow: var(--sombra), inset 0 1px 0 rgba(241, 235, 226, 0.07); }
+.separador { width: 1px; height: 56px; margin: 0 auto 8px; background: linear-gradient(var(--champan), transparent); }
+
+/* Botón: champán mate sobre borgoña, borgoña sobre lino (nunca metalizado) */
+.boton { display: inline-flex; align-items: center; justify-content: center; gap: 14px; min-height: 56px; padding: 18px 34px; border-radius: 999px; background: var(--boton-fondo); color: var(--boton-texto); font-family: var(--sans); font-size: 13px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; white-space: nowrap; cursor: pointer; touch-action: manipulation; box-shadow: 0 16px 40px -20px rgba(74, 36, 48, 0.6); transition: background-color 220ms var(--suave), transform 220ms var(--suave); }
+.boton:hover { background: var(--boton-hover); transform: translateY(-2px); }
+.boton:active { transform: scale(0.98); }
+.con-boton { margin-top: 42px; text-align: center; }
+.nota-boton { margin: 14px auto 0; font-size: 11.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--texto-tenue); max-width: 520px; }
+
+/* Cabecera + hero */
+.hero { padding-top: 34px; padding-bottom: 64px; }
+.cabecera { text-align: center; padding-bottom: 30px; }
+.marca { display: inline-block; text-decoration: none; line-height: 1; position: relative; }
+.marca small { display: block; font-family: var(--serif); font-size: 12px; font-weight: 600; letter-spacing: 0.5em; text-transform: uppercase; color: var(--champan-claro); margin-bottom: 0; padding-left: 0.5em; }
+.marca span { font-family: var(--guion); font-size: 52px; color: var(--lino); }
+.hero .pildora { margin-bottom: 26px; }
+.antetitulo { font-size: 16px; color: var(--texto-suave); max-width: 520px; margin: 0 auto 16px; }
+.hero h1 em { font-style: italic; color: var(--champan-claro); }
+.bajada { font-size: 17.5px; max-width: 600px; margin: 0 auto 18px; }
+.gancho { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(22px, 4.6vw, 28px); color: var(--champan-claro); max-width: 620px; margin: 8px auto 32px; line-height: 1.3; }
+.marco-video { padding: 12px; max-width: 900px; margin: 0 auto; }
+.video { position: relative; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: radial-gradient(circle at 70% 30%, #74404C, var(--borgona-noche) 72%); }
+.video video { width: 100%; height: 100%; object-fit: cover; }
+.play { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; border: 0; cursor: pointer; color: var(--lino); background: radial-gradient(circle, rgba(59, 28, 37, 0.1), rgba(59, 28, 37, 0.5)); font: inherit; transition: opacity 280ms var(--suave); }
+.play .circulo { width: 80px; height: 80px; border-radius: 50%; display: grid; place-items: center; background: var(--champan); color: var(--tinta); box-shadow: 0 0 0 10px rgba(184, 153, 104, 0.18), 0 0 0 22px rgba(184, 153, 104, 0.08); transition: transform 220ms var(--suave); }
+.play:hover .circulo { transform: scale(1.05); }
+.play .texto { font-size: 12px; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; }
+.video.reproduciendo .play { opacity: 0; pointer-events: none; }
+.velocidad { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin-top: 16px; font-size: 11.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--texto-tenue); }
+.velocidad button { font: inherit; letter-spacing: 0.04em; font-size: 13px; color: var(--texto-suave); background: transparent; border: 1px solid var(--borde-fuerte); border-radius: 999px; min-width: 52px; min-height: 36px; padding: 6px 12px; cursor: pointer; transition: background-color 200ms var(--suave), color 200ms var(--suave); }
+.velocidad button[aria-pressed="true"] { background: var(--champan); border-color: var(--champan); color: var(--tinta); font-weight: 500; }
+.cifras { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 30px; margin: 34px auto 0; font-size: 11.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--texto-tenue); }
+.cifras b { font-family: var(--serif); font-weight: 500; color: var(--lino); letter-spacing: 0.02em; margin-right: 8px; font-size: 22px; text-transform: none; vertical-align: -2px; }
+
+/* Reserva */
+.reserva { padding-top: 0; }
+.reserva .separador { margin-bottom: 0; }
+.tarjeta-reserva { padding: 42px 24px 34px; max-width: 640px; margin: 0 auto; position: relative; background: var(--lino-claro); border: 1px solid var(--borde-fuerte); }
+.tarjeta-reserva h2 { font-size: clamp(28px, 6vw, 42px); }
+.tarjeta-reserva p { color: var(--texto-suave); }
+.paso-form { display: flex; align-items: center; gap: 12px; margin: 28px 0 14px; font-size: 12px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: var(--acento); text-align: left; }
+.paso-form::after { content: ""; flex: 1; height: 1px; background: var(--borde); }
+.formulario { border: 1px dashed var(--borde-fuerte); border-radius: 16px; padding: 28px 18px; font-size: 14px; color: var(--texto-suave); background: var(--lino); text-align: left; }
+.prueba { display: flex; align-items: flex-start; justify-content: center; gap: 12px; margin: 22px 0 0; font-size: 14px; color: var(--texto-suave); text-align: left; }
+.prueba svg { flex: none; color: var(--champan-texto); margin-top: 2px; }
+.pasos { list-style: none; margin: 34px 0 0; padding: 0; display: grid; gap: 14px; }
+.pasos li { padding: 28px 24px; }
+.pasos .numero { display: block; font-family: var(--serif); font-weight: 300; font-size: 56px; line-height: 1; color: var(--champan); margin-bottom: 12px; }
+.pasos h3 { font-size: 23px; margin-bottom: 8px; }
+.pasos p { margin: 0; font-size: 15.5px; color: var(--texto-suave); }
+
+/* Tu semana */
+.semana { list-style: none; margin: 34px 0 0; padding: 0; display: grid; gap: 12px; }
+.semana li { display: flex; gap: 16px; align-items: flex-start; padding: 18px 22px; font-size: 16.5px; }
+.semana li::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; margin-top: 10px; background: var(--champan); box-shadow: 0 0 0 5px rgba(184, 153, 104, 0.16); }
+.frase-central { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(25px, 5.4vw, 36px); line-height: 1.25; color: var(--titulo); text-align: center; margin: 48px auto 0; max-width: 640px; }
+.oscuro .frase-central { color: var(--champan-claro); }
+
+/* Plan equivocado */
+.editorial { display: grid; gap: 24px; margin-top: 30px; }
+.cita-grande { padding: 32px 28px; background: var(--borgona); border-color: transparent; }
+.cita-grande p { font-family: var(--serif); font-size: 25px; line-height: 1.35; color: var(--lino); margin: 0; }
+.cita-grande p + p { margin-top: 16px; font-size: 20px; color: var(--champan-claro); font-style: italic; }
+.dato { margin-top: 30px; padding: 22px 24px; border-left: 2px solid var(--champan); background: var(--lino-claro); border-radius: 0 16px 16px 0; }
+.dato p { margin-bottom: 10px; }
+
+/* 7 estímulos */
+.metodo { display: grid; gap: 48px; align-items: center; }
+.rueda { position: relative; width: min(100%, 420px); aspect-ratio: 1; margin: 0 auto; }
+.rueda .orbita { position: absolute; inset: 7%; border-radius: 50%; border: 1px solid var(--borde-fuerte); }
+.rueda .orbita.int { inset: 21%; border-style: dashed; border-color: var(--borde); }
+.rueda .giro { position: absolute; inset: 7%; border-radius: 50%; animation: girar 16s linear infinite; }
+.rueda .giro::before { content: ""; position: absolute; top: -5px; left: 50%; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--champan-claro); box-shadow: 0 0 14px 3px rgba(211, 189, 150, 0.55); }
+@keyframes girar { to { transform: rotate(360deg); } }
+.rueda .centro { position: absolute; inset: 31%; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; background: radial-gradient(circle at 40% 30%, #6A3643, var(--borgona-noche)); border: 1px solid var(--borde-fuerte); box-shadow: 0 20px 60px -20px rgba(0, 0, 0, 0.6); }
+.rueda .centro small { font-family: var(--serif); font-size: 12px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: var(--texto-suave); }
+.rueda .centro b { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(54px, 15vw, 78px); line-height: 1; color: var(--lino); }
+.rueda .nodo { position: absolute; transform: translate(-50%, -50%); padding: 7px 13px; border-radius: 999px; background: var(--borgona-hondo); border: 1px solid var(--borde-fuerte); font-size: 10.5px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--lino); white-space: nowrap; }
+.carril { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(250px, 80%); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; padding: 8px 22px 20px; margin: 34px -22px 0; scrollbar-width: none; }
+.carril::-webkit-scrollbar { display: none; }
+.carril > * { scroll-snap-align: center; }
+.estimulo { padding: 26px 24px 30px; position: relative; overflow: hidden; min-height: 220px; }
+.estimulo .num { position: absolute; right: 14px; bottom: -20px; font-family: var(--serif); font-weight: 300; font-size: 116px; line-height: 1; color: transparent; -webkit-text-stroke: 1px rgba(211, 189, 150, 0.3); pointer-events: none; }
+.estimulo small { display: block; font-family: var(--serif); font-size: 13px; font-weight: 600; letter-spacing: 0.26em; color: var(--acento); margin-bottom: 12px; }
+.estimulo h3 { font-family: var(--sans); font-size: 14px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 10px; }
+.estimulo p { position: relative; margin: 0; font-size: 15.5px; color: var(--texto-suave); }
+.flechas { display: flex; justify-content: center; gap: 12px; margin-top: 8px; }
+.flechas button { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--borde-fuerte); background: var(--vidrio); color: var(--titulo); cursor: pointer; display: grid; place-items: center; transition: background-color 200ms var(--suave); }
+.flechas button:hover { background: var(--vidrio-2); }
+
+/* Camino */
+.linea-tiempo { list-style: none; margin: 40px 0 0; padding: 0; position: relative; }
+.linea-tiempo::before { content: ""; position: absolute; left: 23px; top: 10px; bottom: 10px; width: 1px; background: linear-gradient(var(--champan), rgba(184, 153, 104, 0.15)); }
+.linea-tiempo li { position: relative; padding: 0 0 34px 74px; }
+.linea-tiempo li:last-child { padding-bottom: 0; }
+.linea-tiempo .nodo-t { position: absolute; left: 0; top: 0; width: 47px; height: 47px; border-radius: 50%; display: grid; place-items: center; background: var(--borgona); font-family: var(--serif); font-size: 22px; color: var(--lino); box-shadow: 0 0 0 6px var(--fondo); }
+.linea-tiempo .marca-t { display: block; font-family: var(--serif); font-size: 13px; font-weight: 600; letter-spacing: 0.26em; text-transform: uppercase; color: var(--acento); margin-bottom: 4px; padding-top: 2px; }
+.linea-tiempo h3 { font-size: 25px; margin-bottom: 8px; }
+.linea-tiempo p { margin: 0; color: var(--texto-suave); font-size: 16px; }
+.pilares { display: grid; gap: 14px; margin-top: 52px; }
+.pilar { padding: 28px 24px; }
+.pilar .pildora { margin-bottom: 16px; font-size: 12px; }
+.pilar p { margin: 0; font-size: 15.5px; color: var(--texto-suave); }
+.cierre-fases { text-align: center; font-family: var(--serif); font-style: italic; font-size: 23px; color: var(--titulo); margin: 44px auto 0; max-width: 620px; line-height: 1.35; }
+
+/* Qué recibes */
+.incluye { list-style: none; margin: 34px 0 0; padding: 0; display: grid; gap: 12px; }
+.incluye li { display: flex; gap: 16px; padding: 22px 22px; font-size: 15.5px; color: var(--texto-suave); }
+.incluye li svg { flex: none; margin-top: 3px; color: var(--champan-texto); }
+.incluye li strong { font-size: 16.5px; }
+
+/* Testimonios */
+.testimonio { margin: 0; padding: 28px 24px; display: flex; flex-direction: column; gap: 4px; min-height: 100%; }
+.testimonio .rotulo { font-size: 11px; font-weight: 500; letter-spacing: 0.26em; text-transform: uppercase; margin-top: 10px; }
+.testimonio .rotulo.antes { color: var(--texto-tenue); }
+.testimonio .rotulo.ahora { color: var(--champan-claro); }
+.testimonio p { margin: 0; font-family: var(--serif); font-size: 21px; line-height: 1.4; color: var(--lino); }
+.testimonio p.antes-txt { color: var(--texto-suave); }
+.testimonio p.extra { font-size: 19px; color: var(--texto); margin-top: 10px; }
+.testimonio cite { margin-top: auto; padding-top: 18px; font-style: normal; font-size: 11.5px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--texto-tenue); }
+.testimonio .comillas { font-family: var(--serif); font-size: 56px; line-height: 0.6; color: var(--champan); height: 22px; }
+
+/* Para ti */
+.listas { display: grid; gap: 16px; margin-top: 34px; }
+.listas > div { padding: 30px 26px; }
+.listas h3 { display: flex; align-items: center; gap: 12px; font-family: var(--serif); font-size: 15px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; margin-bottom: 16px; }
+.listas ul { list-style: none; margin: 0; padding: 0; }
+.listas li { display: flex; gap: 14px; padding: 12px 0; border-top: 1px solid var(--borde); font-size: 16px; }
+.listas li:first-child { border-top: 0; }
+.listas li svg { flex: none; margin-top: 5px; }
+.si { background: var(--lino-claro); border-color: var(--borde-fuerte); }
+.si h3, .si svg { color: var(--borgona); }
+.no { background: transparent; box-shadow: none; }
+.no h3 { color: var(--topo-texto); }
+.no svg { color: var(--topo); }
+.no li { color: var(--texto-suave); }
+
+/* Quién soy */
+.quien { display: grid; gap: 40px; align-items: start; }
+.retrato { position: relative; border-radius: var(--radio); overflow: hidden; max-width: 460px; width: 100%; margin: 0 auto; aspect-ratio: 4 / 5; background: radial-gradient(circle at 50% 30%, #D8C9B4, #B7A58E 80%); border: 1px solid var(--borde); box-shadow: var(--sombra); }
+.retrato img { width: 100%; height: 100%; object-fit: cover; color: transparent; }
+.retrato::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 62%, rgba(59, 28, 37, 0.65)); }
+.retrato figcaption { position: absolute; z-index: 1; left: 22px; bottom: 18px; font-family: var(--serif); font-size: 13px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: var(--lino); }
+.quien h2 { font-size: clamp(28px, 5.4vw, 42px); }
+.credenciales { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 24px; }
+.credenciales .pildora { font-size: 11.5px; letter-spacing: 0.14em; }
+.cita-virginia { padding: 28px 26px 26px 60px; position: relative; margin-top: 28px; background: var(--borgona); border-color: transparent; }
+.cita-virginia::before { content: "\201C"; position: absolute; left: 22px; top: 14px; font-family: var(--serif); font-size: 62px; line-height: 1; color: var(--champan-claro); }
+.cita-virginia p { margin: 0; font-family: var(--serif); font-size: 23px; line-height: 1.35; color: var(--lino); }
+.firma { font-family: var(--guion); font-size: 44px; color: var(--borgona); margin: 28px 0 0; line-height: 1.1; }
+.cargo { font-family: var(--serif); font-size: 13px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: var(--acento); }
+
+/* Preguntas */
+.faq { display: grid; gap: 12px; margin-top: 34px; }
+.faq details { border-radius: 18px; padding: 0 22px; transition: background-color 240ms var(--suave); }
+.faq details[open] { background: var(--lino-claro); border-color: var(--borde-fuerte); }
+.faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 18px; min-height: 64px; padding: 16px 0; font-family: var(--serif); font-size: 21px; font-weight: 500; color: var(--titulo); line-height: 1.3; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ""; flex: none; width: 9px; height: 9px; border-right: 1.5px solid var(--champan-texto); border-bottom: 1.5px solid var(--champan-texto); transform: rotate(45deg) translateY(-3px); transition: transform 240ms var(--suave); }
+.faq details[open] summary::after { transform: rotate(225deg) translateY(-2px); }
+.faq details p { margin: 0 0 22px; color: var(--texto-suave); font-size: 16px; }
+
+/* Cierre */
+.cierre { padding: 100px 22px 112px; text-align: center; overflow: hidden; }
+.cierre::before { content: ""; position: absolute; inset: 18px; border: 1px solid var(--borde); border-radius: 28px; pointer-events: none; }
+.cierre > .contenedor { position: relative; }
+.palabra-renacer { font-family: var(--guion); font-size: 76px; line-height: 1.1; color: var(--lino); margin: 0 0 14px; }
+.cierre h2 { font-size: clamp(32px, 7vw, 60px); }
 .cierre .secundario { max-width: 560px; margin-left: auto; margin-right: auto; }
-.pie { padding: 40px 22px 120px; font-size: 13px; color: var(--topo-texto); text-align: center; }
+.pie { padding: 44px 22px 130px; font-size: 13px; color: var(--topo-texto); text-align: center; background: var(--lino); }
 .pie p { margin-bottom: 10px; }
 .pie a { text-underline-offset: 3px; }
-.boton-fijo {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 20;
-  padding: 10px max(16px, env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
-  background: rgba(241, 235, 226, 0.94);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-  border-top: 1px solid var(--linea);
-}
-.boton-fijo .boton { margin: 0; min-height: 50px; padding: 14px 18px; font-size: 13px; }
-@supports not (aspect-ratio: 1) {
-  .video { height: auto; }
-  .video video { height: auto; }
-  .retrato img { height: auto; }
-}
-@media (max-width: 380px) {
-  section { padding-left: 18px; padding-right: 18px; }
-  .boton { font-size: 13px; letter-spacing: 0.08em; padding: 16px 14px; gap: 10px; }
-  .boton-fijo .boton { font-size: 12px; }
-  .cifra span { font-size: 46px; }
-  .etiqueta { font-size: 12px; letter-spacing: 0.2em; gap: 10px; }
-  .etiqueta::before, .centrado .etiqueta::after, .etiqueta.centrado::after { width: 16px; }
-}
-@media (max-width: 330px) {
-  .boton { white-space: normal; text-align: center; line-height: 1.4; }
-  .boton svg { display: none; }
-  h1 { font-size: 32px; }
-  .etiqueta::before, .centrado .etiqueta::after, .etiqueta.centrado::after { display: none; }
-}
+.boton-fijo { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; padding: 10px max(16px, env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); background: rgba(241, 235, 226, 0.92); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-top: 1px solid var(--linea); transform: translateY(110%); transition: transform 320ms var(--suave); }
+.boton-fijo.visible { transform: none; }
+.boton-fijo .boton { width: 100%; min-height: 50px; padding: 14px 18px; font-size: 12.5px; }
+
 .revelar { animation: aparecer 700ms var(--suave) both; }
-@supports (animation-timeline: view()) {
-  .revelar { animation-timeline: view(); animation-range: entry 0% entry 35%; }
-}
-@keyframes aparecer { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+@supports (animation-timeline: view()) { .revelar { animation-timeline: view(); animation-range: entry 0% entry 30%; } }
+@keyframes aparecer { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
-@media (min-width: 760px) {
+@media (max-width: 600px) {
+  .rueda { width: 84%; }
+  .rueda .nodo { white-space: normal; max-width: 92px; text-align: center; line-height: 1.25; font-size: 9.5px; letter-spacing: 0.1em; padding: 6px 10px; }
+}
+@media (max-width: 380px) {
+  section { padding-left: 18px; padding-right: 18px; }
+  .boton { font-size: 11.5px; letter-spacing: 0.12em; padding: 16px 20px; }
+  .rueda .nodo { font-size: 9px; padding: 5px 9px; letter-spacing: 0.1em; }
+}
+@media (min-width: 768px) {
   body { font-size: 18px; }
-  section { padding: 104px 40px; }
-  .cabecera { padding-top: 40px; }
-  .cabecera img { width: 220px; }
-  .hero { padding-top: 44px; padding-bottom: 56px; }
-  .bajada { font-size: 20px; }
-  .tarjeta-reserva { padding: 52px 56px 44px; }
-  .boton { width: auto; min-width: 360px; padding: 20px 40px; }
-  .testimonios { grid-template-columns: repeat(3, 1fr); }
-  .testimonio p { font-size: 21px; }
-  .listas { grid-template-columns: 1fr 1fr; gap: 48px; }
-  .quien { grid-template-columns: 320px 1fr; gap: 64px; }
-  .palabra-renacer { font-size: 96px; }
-  .cierre::before { top: 28px; right: 28px; bottom: 28px; left: 28px; }
+  section { padding: 112px 40px; }
+  .hero { padding-top: 44px; padding-bottom: 96px; }
+  .reserva { padding-top: 0; }
+  .tarjeta-reserva { padding: 56px 60px 46px; }
+  .pasos { grid-template-columns: repeat(3, 1fr); }
+  .semana { grid-template-columns: 1fr 1fr; }
+  .semana li:last-child { grid-column: 1 / -1; justify-content: center; }
+  .editorial { grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: start; }
+  .metodo { grid-template-columns: 1fr 1fr; gap: 64px; }
+  .carril { grid-auto-columns: 330px; margin: 40px 0 0; padding: 8px 0 20px; }
+  .pilares { grid-template-columns: repeat(3, 1fr); }
+  .incluye { grid-template-columns: 1fr 1fr; }
+  .incluye li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .listas { grid-template-columns: 1fr 1fr; }
+  .quien { grid-template-columns: 420px 1fr; gap: 64px; }
+  .palabra-renacer { font-size: 112px; }
+  .cierre::before { inset: 28px; }
   .pie { padding-bottom: 48px; }
   .boton-fijo { display: none; }
-}
-@media (min-width: 1000px) {
-  .estimulos { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; }
-  .estimulos li:nth-last-child(2) { border-bottom: 1px solid var(--linea); }
 }
 </style>
 </head>
 <body>
-
-<header class="cabecera">
-  <img src="logo-renacer.gif" alt="Consultoría Renacer" width="639" height="298" fetchpriority="high">
-</header>
-
 <main>
-<section class="hero centrado">
-  <div class="contenedor">
-    <span class="etiqueta">El video · 25 minutos</span>
-    <p class="bajada secundario">Para la mujer que lo logró todo, menos la energía para disfrutarlo.</p>
-    <h1>Vuelve a sentirte tú misma.</h1>
-    <p class="bajada">Tu cuerpo se adapta perfectamente a lo que recibe cada día. El cansancio de la tarde, la cabeza en blanco y las noches que no reparan también son adaptaciones. En este video de 25 minutos, Virginia Hernández te muestra a qué se está adaptando el tuyo.</p>
-    <h3>Haces todo bien y tu cuerpo no responde. Hay una razón, y no eres tú.</h3>
-    <div class="video">
-      <video src="[URL_VIDEO]" poster="imagen-portada-video.jpg" controls playsinline preload="metadata" width="1280" height="720" aria-label="Video de Virginia Hernández, 25 minutos"></video>
-    </div>
-    <div class="con-boton">
-      <a class="boton" href="#reserva">Quiero mi sesión gratis<svg width="18" height="10" viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M0 5h16M12 1l4 4-4 4"/></svg></a>
-    </div>
-  </div>
-</section>
-
-<section class="reserva" id="reserva">
-  <div class="contenedor">
-    <div class="tarjeta-reserva centrado">
-      <span class="etiqueta">Después del video</span>
-      <h2>Reserva tu sesión exploratoria gratuita</h2>
-      <p>Después del video, el siguiente paso es hablar de ti.</p>
-      <p>En la sesión, el equipo de Renacer revisa tu caso contigo: qué está recibiendo tu cuerpo, qué lo está desalineando y si tu perfil encaja con el método.</p>
-      <p>Es en línea, en español y desde cualquier país. No cuesta nada.</p>
-      <p>Déjanos tus datos y te escribimos por WhatsApp para coordinarla.</p>
-      <div class="formulario">[FORMULARIO_GHL: Tu nombre · Tu WhatsApp (con el código de tu país, por ejemplo +507, +1 o +34) · Tu correo · ¿Dónde nos viste? · botón "Quiero mi sesión gratis"]</div>
-      <p class="nota-boton">Casi 10 años de experiencia en la salud y el bienestar de las mujeres. 387 mujeres acompañadas a recuperar su bienestar.</p>
-    </div>
-
-    <h2 class="centrado subtitulo-pasos revelar">Qué pasa cuando dejas tus datos</h2>
-    <ol class="pasos revelar">
-      <li><span class="numero" aria-hidden="true">1</span><div><h3>Dejas tus datos</h3><p>Tu nombre, tu WhatsApp y tu correo. Te toma un minuto.</p></div></li>
-      <li><span class="numero" aria-hidden="true">2</span><div><h3>Te escribimos por WhatsApp</h3><p>Una persona del equipo te escribe para conocer un poco tu caso y coordinar el día y la hora de tu sesión.</p></div></li>
-      <li><span class="numero" aria-hidden="true">3</span><div><h3>Tienes tu sesión exploratoria gratuita</h3><p>Hablamos de lo que sientes, de lo que ya probaste y desde cuándo. Vas a entender por qué lo que probaste no alcanzó. Si tu perfil encaja con el método, te presentamos la propuesta. Decides tú.</p></div></li>
-    </ol>
-  </div>
-</section>
-
-<section class="fondo-claro">
-  <div class="contenedor">
-    <span class="etiqueta">Lo que te está pasando</span>
-    <h2 class="revelar">Tu semana, contada por dentro</h2>
-    <ul class="lista">
-      <li>Tu semana empieza en línea recta desde la anterior. Sin pausa.</li>
-      <li>Rindes toda la mañana y después del almuerzo caes. Otro café para llegar a las seis.</li>
-      <li>En la reunión sabes lo que quieres decir y te quedas en blanco. Nadie lo nota. Tú sí.</li>
-      <li>Duermes la noche entera y amaneces cansada.</li>
-      <li>Te haces los exámenes y salen normales. Y algo no está normal.</li>
-      <li>Mientras más te cuidas con la comida, menos resultados ves.</li>
-      <li>Y cuando nadie te escucha, la misma pregunta: ¿qué estoy haciendo mal?</li>
-    </ul>
-    <p class="frase-central revelar">Te dijeron que es la edad. O que te falta disciplina. Ninguna de las dos es la respuesta.</p>
-  </div>
-</section>
-
-<section>
-  <div class="contenedor">
-    <span class="etiqueta">Por qué lo que probaste no funcionó</span>
-    <h2 class="revelar">No fallaste tú. Ejecutaste perfecto el plan equivocado.</h2>
-    <p>Hiciste la dieta. El ayuno. Más gimnasio. El suplemento que te recomendaron. El especialista, y después otro.</p>
-    <p>Cada uno miró una parte. Ninguno miró todo junto.</p>
-    <p>Te dieron un plan de una cosa a la vez, con reglas pensadas para otro cuerpo. Y tú lo cumpliste con la misma disciplina con la que sacas adelante todo lo demás.</p>
-    <p>Pensadas para otro cuerpo, y no es una forma de decir: hasta 1993, en Estados Unidos, ni siquiera era obligatorio por ley incluir mujeres en los estudios clínicos financiados por los Institutos Nacionales de Salud.</p>
-    <p>La disciplina la tuviste siempre. Te faltó un plan hecho para tu cuerpo, en esta etapa.</p>
-    <p>Y sentirte así tampoco es "lo normal a tu edad". Muchas veces es común, pero no es saludable.</p>
-    <p class="pequeno secundario">Fuente: Ley de Revitalización de los Institutos Nacionales de Salud (NIH Revitalization Act), EE. UU., 1993.</p>
-  </div>
-</section>
-
-<section class="fondo-claro">
-  <div class="contenedor">
-    <span class="etiqueta">Cómo trabajamos</span>
-    <h2 class="revelar">Tu cuerpo se adapta a lo que recibe. Por eso cambiamos lo que recibe.</h2>
-    <p>Tu cuerpo lee todo junto: lo que comes, el músculo que tienes, cómo descansas, el sol que recibes, cómo respiras, lo que cargas por dentro y lo que hay en tu casa.</p>
-    <p>Son siete estímulos. Si lo que recibe va en contra de tu biología, tu cuerpo se adapta hacia el síntoma. Si está alineado con tu biología, se adapta hacia el bienestar.</p>
-    <p>Por eso cambiar una sola cosa no alcanzó. Los otros seis estímulos lo seguían desalineando.</p>
-    <p>Y cuando recibe menos de lo que necesita, raciona. Lo vieron primero en atletas: ante un déficit sostenido de energía, el cuerpo compromete funciones para sobrevivir. Le pasa a cualquier cuerpo. Recorta lo que no es urgente: la energía de la tarde, el descanso profundo, el ánimo, la memoria.</p>
-    <p>En Renacer trabajamos los siete estímulos. En orden, con un plan hecho para ti y con el tiempo que tu cuerpo necesita.</p>
-    <p class="pequeno secundario">Fuente: Consenso del Comité Olímpico Internacional sobre REDs (deficiencia relativa de energía en el deporte), 2023.</p>
-    <h3>Los siete estímulos y para qué los necesita tu cuerpo</h3>
-  </div>
-  <div class="contenedor amplio">
-    <ul class="estimulos">
-      <li><strong>Nutrición</strong>La materia prima que tu cuerpo pide en esta etapa. Comes lo que tu biología necesita y en la cantidad que necesita, sin pasar hambre.</li>
-      <li><strong>Estímulo muscular</strong>Músculo para sostener tu metabolismo y tus huesos. Construir, en lugar de agotarte con más cardio.</li>
-      <li><strong>Descanso</strong>Tu día y tu noche ordenados para que tu cuerpo se recupere.</li>
-      <li><strong>Sol</strong>La señal que pone en hora tu reloj interno y la vitamina D que tu cuerpo usa.</li>
-      <li><strong>Respiración</strong>Tu herramienta para bajar la alarma del cuerpo.</li>
-      <li><strong>Gestión emocional</strong>Tu familia, tu trabajo y tu entorno también son estímulos que tu cuerpo lee.</li>
-      <li><strong>Medio ambiente</strong>Lo que entra desde afuera, en tu cuerpo, en tu casa y en tu entorno.</li>
-    </ul>
-  </div>
-</section>
-
-<section class="banda">
-  <div class="contenedor">
-    <span class="etiqueta">El camino</span>
-    <h2 class="revelar">Tu año, paso por paso</h2>
-    <div class="fases">
-      <div class="fase revelar">
-        <span class="marca">Antes de empezar</span>
-        <h3>Descubrimiento (hasta un mes)</h3>
-        <p>El equipo lee tu caso desde lo físico, lo emocional y el estado de alerta de tu cuerpo. Tu ginecóloga indica tus exámenes. Recibes tu Informe de Punto de Partida: dónde estás, con números y en lenguaje simple.</p>
+  <!-- 1 · Hero con video (estructura Soul & Business) -->
+  <section class="hero oscuro centrado">
+    <header class="cabecera"><a class="marca" href="#" aria-label="Consultoría Renacer"><small>Consultoría</small><span>Renacer</span></a></header>
+    <div class="contenedor hero-amplio">
+      <span class="pildora">El video <i></i> 25 minutos</span>
+      <p class="antetitulo">Para la mujer que lo logró todo, menos la energía para disfrutarlo.</p>
+      <h1>Vuelve a sentirte <em>tú misma.</em></h1>
+      <p class="bajada">Tu cuerpo se adapta perfectamente a lo que recibe cada día. El cansancio de la tarde, la cabeza en blanco y las noches que no reparan también son adaptaciones. En este video de 25 minutos, Virginia Hernández te muestra a qué se está adaptando el tuyo.</p>
+      <p class="gancho">Haces todo bien y tu cuerpo no responde. Hay una razón, y no eres tú.</p>
+      <div class="marco-video vidrio">
+        <div class="video" id="video">
+          <video src="[URL_VIDEO]" poster="imagen-portada-video.jpg" playsinline preload="metadata" width="1280" height="720" aria-label="Video de Virginia Hernández, 25 minutos"></video>
+          <button class="play" type="button" aria-label="Reproducir el video">
+            <span class="circulo"><svg width="22" height="24" viewBox="0 0 22 24" fill="currentColor" aria-hidden="true"><path d="M3 2.5v19l17-9.5z"/></svg></span>
+            <span class="texto">Dale al play</span>
+          </button>
+        </div>
       </div>
-      <div class="fase revelar">
-        <span class="marca">Fase 1</span>
-        <h3>Clean Reset, la limpieza del terreno</h3>
-        <p>Desparasitación y desinflamación ajustadas a tu caso, para que tu cuerpo deje de gastar recursos en lo que lo inflama.</p>
+      <div class="velocidad" role="group" aria-label="Velocidad del video">
+        Velocidad
+        <button type="button" data-v="1" aria-pressed="true">1x</button>
+        <button type="button" data-v="1.25" aria-pressed="false">1,25x</button>
+        <button type="button" data-v="1.5" aria-pressed="false">1,5x</button>
+        <button type="button" data-v="2" aria-pressed="false">2x</button>
       </div>
-      <div class="fase revelar">
-        <span class="marca">Fase 2</span>
-        <h3>Alineación hormonal</h3>
-        <p>Tus hormonas, tu metabolismo y tu respuesta al estrés, alineados con lo que tu biología pide.</p>
+      <div class="con-boton">
+        <a class="boton" href="#reserva">Quiero mi sesión gratis<svg width="18" height="10" viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 5h16M12 1l4 4-4 4"/></svg></a>
       </div>
-      <div class="fase revelar">
-        <span class="marca">Fase 3</span>
-        <h3>Tu mundo interior</h3>
-        <p>Bajar la alarma del cuerpo y trabajar lo que cargas por dentro. Un cuerpo no sale del modo emergencia solo con comida.</p>
-      </div>
-      <div class="fase revelar">
-        <span class="marca">Fase 4</span>
-        <h3>Renacer</h3>
-        <p>Integras todo y lo sostienes, sabiendo qué te funciona en cada etapa de tu vida.</p>
+      <div class="cifras">
+        <span><b>Casi 10</b>años de experiencia</span>
+        <span><b>387</b>mujeres acompañadas</span>
+        <span><b>6</b>especialistas</span>
       </div>
     </div>
-    <div class="fases">
-      <div class="fase revelar">
-        <span class="marca">Un equipo sobre tu caso</span>
-        <p>Seis especialistas siguen tu caso como un solo equipo: tu especialista en salud hormonal, tu especialista en calibración emocional, tu Directora de Éxito, tu ginecóloga, un profesional del desarrollo muscular y una doctora odontóloga. Se hablan entre sí y saben cómo vas. Y se trabaja con tus médicos, nunca en contra.</p>
-      </div>
-      <div class="fase revelar">
-        <span class="marca">El tiempo es parte del método</span>
-        <p>Dura un año porque es lo que tu cuerpo necesita para adaptarse por fases. Aunque reciba todo lo que pide, tarda en comprobar que ya no tiene que racionar. Y un año completo te deja sostener lo nuevo en todas las estaciones de tu vida.</p>
-      </div>
-      <div class="fase revelar">
-        <span class="marca">Todo se mide</span>
-        <p>Exámenes con tu ginecóloga al inicio y al cierre. Un informe cada mes, síntoma por síntoma: lo resuelto, lo que sigue en proceso y lo pendiente. Si algo no se mueve, te lo decimos.</p>
+  </section>
+
+  <!-- 2 · Reserva + qué pasa después -->
+  <section class="reserva" id="reserva">
+    <div class="contenedor">
+      <div class="separador" aria-hidden="true"></div>
+      <div class="tarjeta-reserva vidrio centrado">
+        <span class="etiqueta">Después del video</span>
+        <h2>Reserva tu sesión exploratoria gratuita</h2>
+        <p>Después del video, el siguiente paso es hablar de ti.</p>
+        <p>En la sesión, el equipo de Renacer revisa tu caso contigo: qué está recibiendo tu cuerpo, qué lo está desalineando y si tu perfil encaja con el método.</p>
+        <p>Es en línea, en español y desde cualquier país. No cuesta nada.</p>
+        <p>Déjanos tus datos y te escribimos por WhatsApp para coordinarla.</p>
+        <div class="paso-form">1 · Tus datos</div>
+        <div class="formulario">[FORMULARIO_GHL: Tu nombre · Tu WhatsApp (con el código de tu país, por ejemplo +507, +1 o +34) · Tu correo · ¿Dónde nos viste? · botón "Quiero mi sesión gratis"]</div>
+        <p class="prueba"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.7-7 9-4-1.3-7-4.5-7-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Casi 10 años de experiencia en la salud y el bienestar de las mujeres. 387 mujeres acompañadas a recuperar su bienestar.</p>
       </div>
     </div>
-    <p class="cierre-fases">Tu plan de cada estímulo se arma con tu caso. Por eso, antes de cualquier propuesta, miramos el tuyo.</p>
-  </div>
-</section>
-
-<section>
-  <div class="contenedor">
-    <span class="etiqueta">Qué recibes</span>
-    <h2 class="revelar">Lo que tiene tu año</h2>
-    <ul class="lista lista-si">
-      <li><strong>28 sesiones 1 a 1 en los primeros 9 meses.</strong> 1 de alineación biológica (de 2 a 2 horas y media), 8 para revisar tu cuerpo y ajustar tu plan (Sincronización Física), 8 de trabajo emocional (Calibración Emocional), 9 para bajar la alarma de tu cuerpo (regulación del sistema nervioso) y 2 con tu ginecóloga. En cada una, alguien lee tu avance contigo y ajusta tu plan según cómo responde tu cuerpo.</li>
-      <li><strong>48 encuentros grupales en vivo durante el año.</strong> Quedan grabados. Para que no hagas este camino sola.</li>
-      <li><strong>Tu plan hecho para ti.</strong> Tu alimentación con tu meta diaria de proteína, tu programa de músculo con videos, tu rutina de día y de noche, y tu suplementación según tu caso.</li>
-      <li><strong>La App Renacer.</strong> Cada día te muestra solo lo que te toca: de 5 a 15 minutos. Si un día no entras, el programa te espera. Tiene un asistente con tu información cargada y el registro de tu ciclo y tu temperatura.</li>
-      <li><strong>Chat con tu equipo entre sesiones.</strong> Para las dudas del día a día.</li>
-      <li><strong>Tus informes.</strong> El Informe de Punto de Partida al empezar y uno de avance cada mes.</li>
-      <li><strong>3 meses de acceso extendido</strong> al terminar el año.</li>
-    </ul>
-    <p>Todas las sesiones son por videollamada, desde donde estés.</p>
-    <p class="frase-central revelar">Aquí nada está de relleno. Cada pieza está porque tu cuerpo la necesita.</p>
-  </div>
-</section>
-
-<section class="fondo-claro">
-  <div class="contenedor amplio">
-    <span class="etiqueta centrado">Antes y ahora</span>
-    <h2 class="centrado revelar">Lo que cuentan ellas</h2>
-    <p class="centrado secundario">Frases de sus mensajes al equipo, sin corregir. Cada cuerpo responde a su ritmo.</p>
-    <div class="testimonios">
-      <blockquote class="testimonio revelar">
-        <p><strong>Antes:</strong> mi tolerancia era menos cero 😳</p>
-        <p><strong>Ahora:</strong> mi grado de tolerancia con mis hijos estuvo al 90%</p>
-        <p>me siento muy bien como si me hubieran cambiado el Ship y fuera otra persona pero para bien.</p>
-        <cite>Clienta de Renacer</cite>
-      </blockquote>
-      <blockquote class="testimonio revelar">
-        <p><strong>Ahora:</strong> en estas mismas circunstancias hace un año estaría sumamente ansiosa y sin poder dormir, ni comer, cosa que ahora no está ocurriendo</p>
-        <p>Debo destacar que ya no me levanto agotada</p>
-        <cite>Clienta de Renacer</cite>
-      </blockquote>
-      <blockquote class="testimonio revelar">
-        <p><strong>Ahora:</strong> Me levanto mucho menos cansada, y no me estoy despertando de noche</p>
-        <p>siento satisfacción porque todo eso significa que no estoy loca, que había algo en mi que me estaba haciendo no sentir yo misma</p>
-        <cite>Clienta de Renacer</cite>
-      </blockquote>
-      <blockquote class="testimonio revelar">
-        <p><strong>Ahora:</strong> Hoy terminé poco después de 6pm y aún habian temas andando. Pero me di permiso y me fui. Y me sentí bien.</p>
-        <cite>Clienta de Renacer</cite>
-      </blockquote>
-      <blockquote class="testimonio revelar">
-        <p><strong>Ahora:</strong> Mi esposo y yo nos sentimos literal desinflamados</p>
-        <cite>Clienta de Renacer</cite>
-      </blockquote>
-      <blockquote class="testimonio revelar">
-        <p><strong>Ahora:</strong> Ya no me exijo tanto tratando de que todo quede perfecto.</p>
-        <cite>Clienta de Renacer</cite>
-      </blockquote>
+    <div class="contenedor amplio" style="margin-top:72px">
+      <div class="centrado"><span class="etiqueta">Paso a paso</span></div>
+      <h2 class="centrado revelar">Qué pasa cuando dejas tus datos</h2>
+      <ol class="pasos" style="margin-top:34px">
+        <li class="vidrio revelar"><span class="numero" aria-hidden="true">01</span><h3>Dejas tus datos</h3><p>Tu nombre, tu WhatsApp y tu correo. Te toma un minuto.</p></li>
+        <li class="vidrio revelar"><span class="numero" aria-hidden="true">02</span><h3>Te escribimos por WhatsApp</h3><p>Una persona del equipo te escribe para conocer un poco tu caso y coordinar el día y la hora de tu sesión.</p></li>
+        <li class="vidrio revelar"><span class="numero" aria-hidden="true">03</span><h3>Tienes tu sesión exploratoria gratuita</h3><p>Hablamos de lo que sientes, de lo que ya probaste y desde cuándo. Vas a entender por qué lo que probaste no alcanzó. Si tu perfil encaja con el método, te presentamos la propuesta. Decides tú.</p></li>
+      </ol>
     </div>
-    <div class="con-boton">
-      <a class="boton" href="#reserva">Quiero mi sesión gratis<svg width="18" height="10" viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M0 5h16M12 1l4 4-4 4"/></svg></a>
-    </div>
-  </div>
-</section>
+  </section>
 
-<section>
-  <div class="contenedor amplio">
-    <h2 class="centrado revelar">Es para ti si...</h2>
-    <div class="listas">
+  <!-- 3 · Tu semana -->
+  <section class="oscuro">
+    <div class="contenedor amplio" style="max-width:920px">
+      <div class="centrado"><span class="etiqueta">Lo que te está pasando</span></div>
+      <h2 class="centrado revelar">Tu semana, contada por dentro</h2>
+      <ul class="semana">
+        <li class="vidrio revelar">Tu semana empieza en línea recta desde la anterior. Sin pausa.</li>
+        <li class="vidrio revelar">Rindes toda la mañana y después del almuerzo caes. Otro café para llegar a las seis.</li>
+        <li class="vidrio revelar">En la reunión sabes lo que quieres decir y te quedas en blanco. Nadie lo nota. Tú sí.</li>
+        <li class="vidrio revelar">Duermes la noche entera y amaneces cansada.</li>
+        <li class="vidrio revelar">Te haces los exámenes y salen normales. Y algo no está normal.</li>
+        <li class="vidrio revelar">Mientras más te cuidas con la comida, menos resultados ves.</li>
+        <li class="vidrio revelar">Y cuando nadie te escucha, la misma pregunta: ¿qué estoy haciendo mal?</li>
+      </ul>
+      <p class="frase-central revelar">Te dijeron que es la edad. O que te falta disciplina. Ninguna de las dos es la respuesta.</p>
+    </div>
+  </section>
+
+  <!-- 4 · Plan equivocado -->
+  <section>
+    <div class="contenedor amplio" style="max-width:1000px">
+      <span class="etiqueta">Por qué lo que probaste no funcionó</span>
+      <h2 class="revelar">No fallaste tú. Ejecutaste perfecto el plan equivocado.</h2>
+      <div class="editorial" style="margin-top:30px">
+        <div>
+          <p>Hiciste la dieta. El ayuno. Más gimnasio. El suplemento que te recomendaron. El especialista, y después otro.</p>
+          <p>Cada uno miró una parte. Ninguno miró todo junto.</p>
+          <p>Te dieron un plan de una cosa a la vez, con reglas pensadas para otro cuerpo. Y tú lo cumpliste con la misma disciplina con la que sacas adelante todo lo demás.</p>
+          <div class="dato">
+            <p>Pensadas para otro cuerpo, y no es una forma de decir: hasta 1993, en Estados Unidos, ni siquiera era obligatorio por ley incluir mujeres en los estudios clínicos financiados por los Institutos Nacionales de Salud.</p>
+            <p class="pequeno" style="margin:0">Fuente: Ley de Revitalización de los Institutos Nacionales de Salud (NIH Revitalization Act), EE. UU., 1993.</p>
+          </div>
+        </div>
+        <div class="cita-grande vidrio revelar">
+          <p>La disciplina la tuviste siempre. Te faltó un plan hecho para tu cuerpo, en esta etapa.</p>
+          <p>Y sentirte así tampoco es "lo normal a tu edad". Muchas veces es común, pero no es saludable.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · Cómo trabajamos: los 7 estímulos (rueda estilo Método 360) -->
+  <section class="oscuro">
+    <div class="contenedor amplio">
+      <div class="metodo">
+        <div>
+          <span class="etiqueta">Cómo trabajamos</span>
+          <h2 class="revelar">Tu cuerpo se adapta a lo que recibe. Por eso cambiamos lo que recibe.</h2>
+          <p>Tu cuerpo lee todo junto: lo que comes, el músculo que tienes, cómo descansas, el sol que recibes, cómo respiras, lo que cargas por dentro y lo que hay en tu casa.</p>
+          <p>Son siete estímulos. Si lo que recibe va en contra de tu biología, tu cuerpo se adapta hacia el síntoma. Si está alineado con tu biología, se adapta hacia el bienestar.</p>
+          <p>Por eso cambiar una sola cosa no alcanzó. Los otros seis estímulos lo seguían desalineando.</p>
+        </div>
+        <div class="rueda revelar" aria-hidden="true">
+          <div class="orbita"></div><div class="orbita int"></div><div class="giro"></div>
+          <div class="centro"><small>Los</small><b>7</b><small>estímulos</small></div>
+        </div>
+      </div>
+      <div class="contenedor" style="margin-top:48px">
+        <p>Y cuando recibe menos de lo que necesita, raciona. Lo vieron primero en atletas: ante un déficit sostenido de energía, el cuerpo compromete funciones para sobrevivir. Le pasa a cualquier cuerpo. Recorta lo que no es urgente: la energía de la tarde, el descanso profundo, el ánimo, la memoria.</p>
+        <p>En Renacer trabajamos los siete estímulos. En orden, con un plan hecho para ti y con el tiempo que tu cuerpo necesita.</p>
+        <p class="pequeno">Fuente: Consenso del Comité Olímpico Internacional sobre REDs (deficiencia relativa de energía en el deporte), 2023.</p>
+      </div>
+      <h3 class="centrado" style="margin-top:56px;font-size:clamp(24px,4.6vw,32px);font-weight:400">Los siete estímulos y para qué los necesita tu cuerpo</h3>
+      <div class="carril" id="carril" tabindex="0" aria-label="Los siete estímulos">
+        <article class="estimulo vidrio"><small>01</small><h3>Nutrición</h3><p>La materia prima que tu cuerpo pide en esta etapa. Comes lo que tu biología necesita y en la cantidad que necesita, sin pasar hambre.</p><span class="num" aria-hidden="true">01</span></article>
+        <article class="estimulo vidrio"><small>02</small><h3>Estímulo muscular</h3><p>Músculo para sostener tu metabolismo y tus huesos. Construir, en lugar de agotarte con más cardio.</p><span class="num" aria-hidden="true">02</span></article>
+        <article class="estimulo vidrio"><small>03</small><h3>Descanso</h3><p>Tu día y tu noche ordenados para que tu cuerpo se recupere.</p><span class="num" aria-hidden="true">03</span></article>
+        <article class="estimulo vidrio"><small>04</small><h3>Sol</h3><p>La señal que pone en hora tu reloj interno y la vitamina D que tu cuerpo usa.</p><span class="num" aria-hidden="true">04</span></article>
+        <article class="estimulo vidrio"><small>05</small><h3>Respiración</h3><p>Tu herramienta para bajar la alarma del cuerpo.</p><span class="num" aria-hidden="true">05</span></article>
+        <article class="estimulo vidrio"><small>06</small><h3>Gestión emocional</h3><p>Tu familia, tu trabajo y tu entorno también son estímulos que tu cuerpo lee.</p><span class="num" aria-hidden="true">06</span></article>
+        <article class="estimulo vidrio"><small>07</small><h3>Medio ambiente</h3><p>Lo que entra desde afuera, en tu cuerpo, en tu casa y en tu entorno.</p><span class="num" aria-hidden="true">07</span></article>
+      </div>
+      <div class="flechas">
+        <button type="button" data-dir="-1" aria-label="Anterior"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 3L5 8l5 5"/></svg></button>
+        <button type="button" data-dir="1" aria-label="Siguiente"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3l5 5-5 5"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · El camino (estructura "Cómo trabajamos en las 12 semanas") -->
+  <section class="claro-alt">
+    <div class="contenedor amplio" style="max-width:1000px">
+      <div class="contenedor">
+        <span class="etiqueta">El camino</span>
+        <h2 class="revelar">Tu año, paso por paso</h2>
+        <ol class="linea-tiempo">
+          <li class="revelar"><span class="nodo-t">0</span><span class="marca-t">Antes de empezar</span><h3>Descubrimiento (hasta un mes)</h3><p>El equipo lee tu caso desde lo físico, lo emocional y el estado de alerta de tu cuerpo. Tu ginecóloga indica tus exámenes. Recibes tu Informe de Punto de Partida: dónde estás, con números y en lenguaje simple.</p></li>
+          <li class="revelar"><span class="nodo-t">1</span><span class="marca-t">Fase 1</span><h3>Clean Reset, la limpieza del terreno</h3><p>Desparasitación y desinflamación ajustadas a tu caso, para que tu cuerpo deje de gastar recursos en lo que lo inflama.</p></li>
+          <li class="revelar"><span class="nodo-t">2</span><span class="marca-t">Fase 2</span><h3>Alineación hormonal</h3><p>Tus hormonas, tu metabolismo y tu respuesta al estrés, alineados con lo que tu biología pide.</p></li>
+          <li class="revelar"><span class="nodo-t">3</span><span class="marca-t">Fase 3</span><h3>Tu mundo interior</h3><p>Bajar la alarma del cuerpo y trabajar lo que cargas por dentro. Un cuerpo no sale del modo emergencia solo con comida.</p></li>
+          <li class="revelar"><span class="nodo-t">4</span><span class="marca-t">Fase 4</span><h3>Renacer</h3><p>Integras todo y lo sostienes, sabiendo qué te funciona en cada etapa de tu vida.</p></li>
+        </ol>
+      </div>
+      <div class="pilares">
+        <div class="pilar vidrio revelar"><span class="pildora">Un equipo sobre tu caso</span><p>Seis especialistas siguen tu caso como un solo equipo: tu especialista en salud hormonal, tu especialista en calibración emocional, tu Directora de Éxito, tu ginecóloga, un profesional del desarrollo muscular y una doctora odontóloga. Se hablan entre sí y saben cómo vas. Y se trabaja con tus médicos, nunca en contra.</p></div>
+        <div class="pilar vidrio revelar"><span class="pildora">El tiempo es parte del método</span><p>Dura un año porque es lo que tu cuerpo necesita para adaptarse por fases. Aunque reciba todo lo que pide, tarda en comprobar que ya no tiene que racionar. Y un año completo te deja sostener lo nuevo en todas las estaciones de tu vida.</p></div>
+        <div class="pilar vidrio revelar"><span class="pildora">Todo se mide</span><p>Exámenes con tu ginecóloga al inicio y al cierre. Un informe cada mes, síntoma por síntoma: lo resuelto, lo que sigue en proceso y lo pendiente. Si algo no se mueve, te lo decimos.</p></div>
+      </div>
+      <p class="cierre-fases">Tu plan de cada estímulo se arma con tu caso. Por eso, antes de cualquier propuesta, miramos el tuyo.</p>
+      <div class="con-boton">
+        <a class="boton" href="#reserva">Quiero mi sesión gratis<svg width="18" height="10" viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 5h16M12 1l4 4-4 4"/></svg></a>
+        <p class="nota-boton">Es en línea, en español y desde cualquier país. No cuesta nada.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · Qué recibes -->
+  <section>
+    <div class="contenedor amplio" style="max-width:1000px">
+      <div class="centrado"><span class="etiqueta">Qué recibes</span></div>
+      <h2 class="centrado revelar">Lo que tiene tu año</h2>
+      <ul class="incluye">
+        <li class="vidrio revelar"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="9" cy="9" r="8"/><path d="M5.5 9.2l2.4 2.4 4.6-5"/></svg><div><strong>28 sesiones 1 a 1 en los primeros 9 meses.</strong> 1 de alineación biológica (de 2 a 2 horas y media), 8 para revisar tu cuerpo y ajustar tu plan (Sincronización Física), 8 de trabajo emocional (Calibración Emocional), 9 para bajar la alarma de tu cuerpo (regulación del sistema nervioso) y 2 con tu ginecóloga. En cada una, alguien lee tu avance contigo y ajusta tu plan según cómo responde tu cuerpo.</div></li>
+        <li class="vidrio revelar"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="9" cy="9" r="8"/><path d="M5.5 9.2l2.4 2.4 4.6-5"/></svg><div><strong>48 encuentros grupales en vivo durante el año.</strong> Quedan grabados. Para que no hagas este camino sola.</div></li>
+        <li class="vidrio revelar"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="9" cy="9" r="8"/><path d="M5.5 9.2l2.4 2.4 4.6-5"/></svg><div><strong>Tu plan hecho para ti.</strong> Tu alimentación con tu meta diaria de proteína, tu programa de músculo con videos, tu rutina de día y de noche, y tu suplementación según tu caso.</div></li>
+        <li class="vidrio revelar"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="9" cy="9" r="8"/><path d="M5.5 9.2l2.4 2.4 4.6-5"/></svg><div><strong>La App Renacer.</strong> Cada día te muestra solo lo que te toca: de 5 a 15 minutos. Si un día no entras, el programa te espera. Tiene un asistente con tu información cargada y el registro de tu ciclo y tu temperatura.</div></li>
+        <li class="vidrio revelar"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="9" cy="9" r="8"/><path d="M5.5 9.2l2.4 2.4 4.6-5"/></svg><div><strong>Chat con tu equipo entre sesiones.</strong> Para las dudas del día a día.</div></li>
+        <li class="vidrio revelar"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="9" cy="9" r="8"/><path d="M5.5 9.2l2.4 2.4 4.6-5"/></svg><div><strong>Tus informes.</strong> El Informe de Punto de Partida al empezar y uno de avance cada mes.</div></li>
+        <li class="vidrio revelar"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="9" cy="9" r="8"/><path d="M5.5 9.2l2.4 2.4 4.6-5"/></svg><div><strong>3 meses de acceso extendido</strong> al terminar el año.</div></li>
+      </ul>
+      <p class="centrado secundario" style="margin-top:26px">Todas las sesiones son por videollamada, desde donde estés.</p>
+      <p class="frase-central revelar">Aquí nada está de relleno. Cada pieza está porque tu cuerpo la necesita.</p>
+    </div>
+  </section>
+
+  <!-- 8 · Testimonios antes / ahora (estructura "Mismo negocio. Distinta respuesta.") -->
+  <section class="oscuro">
+    <div class="contenedor amplio">
+      <div class="centrado"><span class="etiqueta">Antes y ahora</span></div>
+      <h2 class="centrado revelar">Lo que cuentan ellas</h2>
+      <p class="centrado secundario">Frases de sus mensajes al equipo, sin corregir. Cada cuerpo responde a su ritmo.</p>
+      <div class="carril" id="carril-t" tabindex="0" aria-label="Testimonios">
+        <blockquote class="testimonio vidrio" style="margin:0">
+          <span class="comillas" aria-hidden="true">&ldquo;</span>
+          <span class="rotulo antes">Antes</span><p class="antes-txt">mi tolerancia era menos cero 😳</p>
+          <span class="rotulo ahora">Ahora</span><p>mi grado de tolerancia con mis hijos estuvo al 90%</p>
+          <p class="extra">me siento muy bien como si me hubieran cambiado el Ship y fuera otra persona pero para bien.</p>
+          <cite>Clienta de Renacer</cite>
+        </blockquote>
+        <blockquote class="testimonio vidrio" style="margin:0">
+          <span class="comillas" aria-hidden="true">&ldquo;</span>
+          <span class="rotulo ahora">Ahora</span><p>en estas mismas circunstancias hace un año estaría sumamente ansiosa y sin poder dormir, ni comer, cosa que ahora no está ocurriendo</p>
+          <p class="extra">Debo destacar que ya no me levanto agotada</p>
+          <cite>Clienta de Renacer</cite>
+        </blockquote>
+        <blockquote class="testimonio vidrio" style="margin:0">
+          <span class="comillas" aria-hidden="true">&ldquo;</span>
+          <span class="rotulo ahora">Ahora</span><p>Me levanto mucho menos cansada, y no me estoy despertando de noche</p>
+          <p class="extra">siento satisfacción porque todo eso significa que no estoy loca, que había algo en mi que me estaba haciendo no sentir yo misma</p>
+          <cite>Clienta de Renacer</cite>
+        </blockquote>
+        <blockquote class="testimonio vidrio" style="margin:0">
+          <span class="comillas" aria-hidden="true">&ldquo;</span>
+          <span class="rotulo ahora">Ahora</span><p>Hoy terminé poco después de 6pm y aún habian temas andando. Pero me di permiso y me fui. Y me sentí bien.</p>
+          <cite>Clienta de Renacer</cite>
+        </blockquote>
+        <blockquote class="testimonio vidrio" style="margin:0">
+          <span class="comillas" aria-hidden="true">&ldquo;</span>
+          <span class="rotulo ahora">Ahora</span><p>Mi esposo y yo nos sentimos literal desinflamados</p>
+          <cite>Clienta de Renacer</cite>
+        </blockquote>
+        <blockquote class="testimonio vidrio" style="margin:0">
+          <span class="comillas" aria-hidden="true">&ldquo;</span>
+          <span class="rotulo ahora">Ahora</span><p>Ya no me exijo tanto tratando de que todo quede perfecto.</p>
+          <cite>Clienta de Renacer</cite>
+        </blockquote>
+      </div>
+      <div class="flechas" data-carril="carril-t">
+        <button type="button" data-dir="-1" aria-label="Anterior"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 3L5 8l5 5"/></svg></button>
+        <button type="button" data-dir="1" aria-label="Siguiente"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3l5 5-5 5"/></svg></button>
+      </div>
+      <div class="con-boton">
+        <a class="boton" href="#reserva">Quiero mi sesión gratis<svg width="18" height="10" viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 5h16M12 1l4 4-4 4"/></svg></a>
+        <p class="nota-boton">Es en línea, en español y desde cualquier país. No cuesta nada.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 · Es para ti -->
+  <section>
+    <div class="contenedor amplio" style="max-width:1000px">
+      <h2 class="centrado revelar">Es para ti si...</h2>
+      <div class="listas">
+        <div class="vidrio si revelar">
+          <h3><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="9" cy="9" r="8"/><path d="M5.5 9.2l2.4 2.4 4.6-5"/></svg>Es para ti si</h3>
+          <ul>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 7.3l3 3 7-7.3"/></svg>Ya probaste de todo y quieres entender por fin qué le pasa a tu cuerpo, con datos.</li>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 7.3l3 3 7-7.3"/></svg>Quieres un equipo mirando tu caso completo, en lugar de otra receta.</li>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 7.3l3 3 7-7.3"/></svg>Estás dispuesta a darle a tu cuerpo un año y unos minutos al día.</li>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 7.3l3 3 7-7.3"/></svg>Quieres hacerlo sin soltar tu trabajo ni lo que construiste.</li>
+          </ul>
+        </div>
+        <div class="vidrio no revelar">
+          <h3><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="9" cy="9" r="8"/><path d="M6 6l6 6M12 6l-6 6"/></svg>No es para ti si</h3>
+          <ul>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8"/></svg>Buscas un resultado en 21 días.</li>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8"/></svg>Quieres solo una dieta o un suplemento.</li>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8"/></svg>Prefieres no medir. Aquí todo se mide.</li>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8"/></svg>Buscas a alguien que reemplace a tus médicos.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 · Quién soy -->
+  <section class="claro-alt">
+    <div class="contenedor amplio quien">
+      <figure class="retrato revelar" style="margin:0">
+        <img src="imagen-virginia.jpg" alt="Retrato de Virginia Hernández de medio cuerpo, en un espacio de casa con luz natural" width="600" height="750" loading="lazy" decoding="async">
+        <figcaption>Virginia Hernández</figcaption>
+      </figure>
       <div>
-        <h3>Es para ti si</h3>
-        <ul class="lista lista-si">
-          <li>Ya probaste de todo y quieres entender por fin qué le pasa a tu cuerpo, con datos.</li>
-          <li>Quieres un equipo mirando tu caso completo, en lugar de otra receta.</li>
-          <li>Estás dispuesta a darle a tu cuerpo un año y unos minutos al día.</li>
-          <li>Quieres hacerlo sin soltar tu trabajo ni lo que construiste.</li>
-        </ul>
+        <span class="etiqueta">Quién soy</span>
+        <h2>Soy Virginia Hernández. Yo también hacía todo bien.</h2>
+        <div class="credenciales">
+          <span class="pildora">Modern Nutrition Health Coach</span>
+          <span class="pildora">Especialista en Salud Hormonal</span>
+          <span class="pildora">Women's Life Coach</span>
+        </div>
+        <p>Fui diplomática de carrera, joven, en un mundo de hombres. Hacía ejercicio hasta quedar agotada. Probé todas las dietas. Tomé la píldora 14 años sin parar. Por fuera cumplía con todo. Por dentro estaba apagada.</p>
+        <p>La primera pista llegó a mi casa. Vi a mi esposo cambiar cuando su alimentación se alineó con su biología. Y me pregunté: si un cuerpo responde así, ¿qué necesitaba el mío?</p>
+        <p>Decidí dejarlo todo. Después me ofrecieron ser la mano derecha de la presidenta de un organismo internacional en Washington. Dije que no.</p>
+        <p>Asesoré programas de keto y ayuno. En los hombres funcionaban. Las mujeres se estancaban o empeoraban: nervios, ciclos, insomnio, ansiedad. Ahí entendí que el cuerpo de una mujer pide otra cosa.</p>
+        <p>Dejé de preguntarme qué tenía de malo mi cuerpo y empecé a preguntarme qué necesitaba. Me tomó casi una década diseñar este proceso. Hoy lo hago con un equipo de seis especialistas.</p>
+        <p>Soy Modern Nutrition Health Coach (Florida Global University), Especialista en Salud Hormonal y Women's Life Coach (Family &amp; Coaching Academy).</p>
+        <div class="cita-virginia vidrio"><p>Si hoy te sientes como me sentía yo, tu cuerpo te está respondiendo. Lo que hay que cambiar es lo que recibe.</p></div>
+        <p class="firma">Virginia Hernández</p>
+        <p class="cargo">Fundadora de Consultoría Renacer</p>
       </div>
-      <div>
-        <h3>No es para ti si</h3>
-        <ul class="lista lista-no">
-          <li>Buscas un resultado en 21 días.</li>
-          <li>Quieres solo una dieta o un suplemento.</li>
-          <li>Prefieres no medir. Aquí todo se mide.</li>
-          <li>Buscas a alguien que reemplace a tus médicos.</li>
-        </ul>
+    </div>
+  </section>
+
+  <!-- 11 · Preguntas -->
+  <section>
+    <div class="contenedor">
+      <div class="centrado"><span class="etiqueta">Tus dudas</span></div>
+      <h2 class="centrado revelar">Preguntas frecuentes</h2>
+      <div class="faq">
+        <details class="vidrio"><summary>¿Cuánto cuesta la sesión?</summary><p>Nada. Es gratuita y en línea.</p></details>
+        <details class="vidrio"><summary>¿Con quién es la sesión?</summary><p>Con el equipo de Renacer. Antes, una persona del equipo te escribe por WhatsApp para coordinarla.</p></details>
+        <details class="vidrio"><summary>¿Cuánto cuesta el programa?</summary><p>Te lo decimos en la sesión, con todo lo que incluye a la vista. Primero vemos tu caso y si tu perfil encaja con el método.</p></details>
+        <details class="vidrio"><summary>¿Me van a presionar en la sesión?</summary><p>No. La sesión es para entender tu caso. Si encaja, te presentamos la propuesta y decides tú.</p></details>
+        <details class="vidrio"><summary>¿Cuánto tiempo me pide al día?</summary><p>De 5 a 15 minutos en la App Renacer, que cada día te muestra solo lo que te toca. Las sesiones 1 a 1 duran de 45 minutos a una hora, por videollamada.</p></details>
+        <details class="vidrio"><summary>¿Por qué dura un año?</summary><p>Porque tu cuerpo se adapta por fases. Primero tiene que comprobar que recibe lo que necesita; después vuelve a encender lo que había apagado. Un año te deja sostenerlo en todas las estaciones de tu vida.</p></details>
+        <details class="vidrio"><summary>Ya probé de todo. ¿Por qué esta vez sería distinto?</summary><p>Porque lo que probaste cambiaba una cosa a la vez. Aquí se trabajan los siete estímulos juntos, con un equipo sobre tu caso, y se mide de dónde partes y a dónde llegas.</p></details>
+        <details class="vidrio"><summary>¿Tengo que dejar a mis médicos?</summary><p>No. Se trabaja con tus médicos, nunca en contra. Y una ginecóloga es parte del equipo.</p></details>
+        <details class="vidrio"><summary>Mis almuerzos son de calle y viajo por trabajo. ¿Igual sirve?</summary><p>Sí. Tu plan se arma con tu rutina real: tus horarios, tus viajes y tus comidas de trabajo.</p></details>
+        <details class="vidrio"><summary>¿Funciona desde mi país?</summary><p>Sí. Todo es en línea y en español. Acompañamos a mujeres en Panamá, Estados Unidos, España, México, Colombia, Canadá y otros países.</p></details>
+        <details class="vidrio"><summary>¿Quién ve mi información?</summary><p>Tu equipo. Las otras participantes no ven nada tuyo.</p></details>
+        <details class="vidrio"><summary>Lo tengo que hablar con mi pareja.</summary><p>Después de la sesión te enviamos un resumen para que lo lean juntos con calma.</p></details>
+      </div>
+      <div class="con-boton">
+        <a class="boton" href="#reserva">Quiero mi sesión gratis<svg width="18" height="10" viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 5h16M12 1l4 4-4 4"/></svg></a>
+        <p class="nota-boton">Es en línea, en español y desde cualquier país. No cuesta nada.</p>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="fondo-claro">
-  <div class="contenedor amplio quien">
-    <div class="retrato revelar">
-      <img src="imagen-virginia.jpg" alt="Retrato de Virginia Hernández de medio cuerpo, en un espacio de casa con luz natural" width="600" height="750" loading="lazy" decoding="async">
+  <!-- 12 · Cierre -->
+  <section class="cierre oscuro">
+    <div class="contenedor">
+      <p class="palabra-renacer revelar">Renacer</p>
+      <h2>Tu cuerpo ya sabe adaptarse</h2>
+      <p class="secundario">Puedes seguir otro año probando una cosa a la vez. Otro año de cafés para llegar a las seis, de reuniones en blanco, de amanecer cansada.</p>
+      <p class="secundario">O puedes sentarte con el equipo a revisar tu caso: qué está recibiendo tu cuerpo y qué lo está desalineando.</p>
+      <div class="con-boton">
+        <a class="boton" href="#reserva">Quiero mi sesión gratis<svg width="18" height="10" viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 5h16M12 1l4 4-4 4"/></svg></a>
+        <p class="nota-boton">El video dura 25 minutos. La sesión es gratuita.</p>
+      </div>
     </div>
-    <div>
-      <span class="etiqueta">Quién soy</span>
-      <h2>Soy Virginia Hernández. Yo también hacía todo bien.</h2>
-      <p>Fui diplomática de carrera, joven, en un mundo de hombres. Hacía ejercicio hasta quedar agotada. Probé todas las dietas. Tomé la píldora 14 años sin parar. Por fuera cumplía con todo. Por dentro estaba apagada.</p>
-      <p>La primera pista llegó a mi casa. Vi a mi esposo cambiar cuando su alimentación se alineó con su biología. Y me pregunté: si un cuerpo responde así, ¿qué necesitaba el mío?</p>
-      <p>Decidí dejarlo todo. Después me ofrecieron ser la mano derecha de la presidenta de un organismo internacional en Washington. Dije que no.</p>
-      <p>Asesoré programas de keto y ayuno. En los hombres funcionaban. Las mujeres se estancaban o empeoraban: nervios, ciclos, insomnio, ansiedad. Ahí entendí que el cuerpo de una mujer pide otra cosa.</p>
-      <p>Dejé de preguntarme qué tenía de malo mi cuerpo y empecé a preguntarme qué necesitaba. Me tomó casi una década diseñar este proceso. Hoy lo hago con un equipo de seis especialistas.</p>
-      <p>Soy Modern Nutrition Health Coach (Florida Global University), Especialista en Salud Hormonal y Women's Life Coach (Family &amp; Coaching Academy).</p>
-      <p>Si hoy te sientes como me sentía yo, tu cuerpo te está respondiendo. Lo que hay que cambiar es lo que recibe.</p>
-      <p class="firma">Virginia Hernández</p>
-      <p class="cargo">Fundadora de Consultoría Renacer</p>
-    </div>
-  </div>
-</section>
-
-<section class="preguntas">
-  <div class="contenedor">
-    <span class="etiqueta centrado">Tus dudas</span>
-    <h2 class="centrado revelar">Preguntas frecuentes</h2>
-    <details><summary>¿Cuánto cuesta la sesión?</summary><p>Nada. Es gratuita y en línea.</p></details>
-    <details><summary>¿Con quién es la sesión?</summary><p>Con el equipo de Renacer. Antes, una persona del equipo te escribe por WhatsApp para coordinarla.</p></details>
-    <details><summary>¿Cuánto cuesta el programa?</summary><p>Te lo decimos en la sesión, con todo lo que incluye a la vista. Primero vemos tu caso y si tu perfil encaja con el método.</p></details>
-    <details><summary>¿Me van a presionar en la sesión?</summary><p>No. La sesión es para entender tu caso. Si encaja, te presentamos la propuesta y decides tú.</p></details>
-    <details><summary>¿Cuánto tiempo me pide al día?</summary><p>De 5 a 15 minutos en la App Renacer, que cada día te muestra solo lo que te toca. Las sesiones 1 a 1 duran de 45 minutos a una hora, por videollamada.</p></details>
-    <details><summary>¿Por qué dura un año?</summary><p>Porque tu cuerpo se adapta por fases. Primero tiene que comprobar que recibe lo que necesita; después vuelve a encender lo que había apagado. Un año te deja sostenerlo en todas las estaciones de tu vida.</p></details>
-    <details><summary>Ya probé de todo. ¿Por qué esta vez sería distinto?</summary><p>Porque lo que probaste cambiaba una cosa a la vez. Aquí se trabajan los siete estímulos juntos, con un equipo sobre tu caso, y se mide de dónde partes y a dónde llegas.</p></details>
-    <details><summary>¿Tengo que dejar a mis médicos?</summary><p>No. Se trabaja con tus médicos, nunca en contra. Y una ginecóloga es parte del equipo.</p></details>
-    <details><summary>Mis almuerzos son de calle y viajo por trabajo. ¿Igual sirve?</summary><p>Sí. Tu plan se arma con tu rutina real: tus horarios, tus viajes y tus comidas de trabajo.</p></details>
-    <details><summary>¿Funciona desde mi país?</summary><p>Sí. Todo es en línea y en español. Acompañamos a mujeres en Panamá, Estados Unidos, España, México, Colombia, Canadá y otros países.</p></details>
-    <details><summary>¿Quién ve mi información?</summary><p>Tu equipo. Las otras participantes no ven nada tuyo.</p></details>
-    <details><summary>Lo tengo que hablar con mi pareja.</summary><p>Después de la sesión te enviamos un resumen para que lo lean juntos con calma.</p></details>
-  </div>
-</section>
-
-<section class="banda cierre centrado">
-  <div class="contenedor">
-    <p class="palabra-renacer revelar">Renacer</p>
-    <hr class="filete">
-    <h2>Tu cuerpo ya sabe adaptarse</h2>
-    <p class="secundario">Puedes seguir otro año probando una cosa a la vez. Otro año de cafés para llegar a las seis, de reuniones en blanco, de amanecer cansada.</p>
-    <p class="secundario">O puedes sentarte con el equipo a revisar tu caso: qué está recibiendo tu cuerpo y qué lo está desalineando.</p>
-    <a class="boton" href="#reserva">Quiero mi sesión gratis<svg width="18" height="10" viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M0 5h16M12 1l4 4-4 4"/></svg></a>
-    <p class="nota-boton">El video dura 25 minutos. La sesión es gratuita.</p>
-  </div>
-</section>
+  </section>
 </main>
 
 <footer class="pie">
-  <div class="contenedor">
-    <p>Renacer · Consultoría de alineación biológica femenina</p>
-    <p>Correo: [CORREO DE CONTACTO] · WhatsApp: [WHATSAPP]</p>
-    <p><a href="[URL_TERMINOS]">Términos y condiciones</a> · <a href="[URL_PRIVACIDAD]">Política de privacidad</a></p>
-    <p class="pequeno">Este sitio no forma parte de Facebook, Instagram ni Meta y no está respaldado por ellos.</p>
-    <p class="pequeno">© 2026 Renacer</p>
-  </div>
+  <p>Renacer · Consultoría de alineación biológica femenina</p>
+  <p>Correo: [CORREO DE CONTACTO] · WhatsApp: [WHATSAPP]</p>
+  <p><a href="[URL_TERMINOS]">Términos y condiciones</a> · <a href="[URL_PRIVACIDAD]">Política de privacidad</a></p>
+  <p>Este sitio no forma parte de Facebook, Instagram ni Meta y no está respaldado por ellos.</p>
+  <p>© 2026 Renacer</p>
 </footer>
 
-<div class="boton-fijo">
+<div class="boton-fijo" id="boton-fijo">
   <a class="boton" href="#reserva">Quiero mi sesión gratis</a>
 </div>
 
+<script>
+(function () {
+  // Video: botón de play propio y velocidad
+  var caja = document.getElementById('video');
+  var v = caja.querySelector('video');
+  caja.querySelector('.play').addEventListener('click', function () {
+    v.controls = true;
+    var p = v.play();
+    if (p && p.catch) p.catch(function () {});
+    caja.classList.add('reproduciendo');
+  });
+  document.querySelectorAll('.velocidad button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      v.playbackRate = parseFloat(b.dataset.v);
+      document.querySelectorAll('.velocidad button').forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+    });
+  });
+  // Carriles con flechas
+  document.querySelectorAll('.flechas').forEach(function (f) {
+    var c = document.getElementById(f.dataset.carril || 'carril');
+    f.querySelectorAll('button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var paso = c.firstElementChild.getBoundingClientRect().width + 16;
+        c.scrollBy({ left: paso * parseInt(b.dataset.dir, 10), behavior: 'smooth' });
+      });
+    });
+  });
+  // Rueda: los 7 nodos alrededor
+  var rueda = document.querySelector('.rueda');
+  ['Nutrición', 'Estímulo muscular', 'Descanso', 'Sol', 'Respiración', 'Gestión emocional', 'Medio ambiente'].forEach(function (n, i) {
+    var a = (i / 7) * Math.PI * 2 - Math.PI / 2;
+    var el = document.createElement('span');
+    el.className = 'nodo';
+    el.textContent = n;
+    el.style.left = (50 + 43 * Math.cos(a)) + '%';
+    el.style.top = (50 + 43 * Math.sin(a)) + '%';
+    rueda.appendChild(el);
+  });
+  // Botón fijo en celular: aparece al pasar el hero y se oculta sobre la reserva
+  var fijo = document.getElementById('boton-fijo');
+  var reserva = document.getElementById('reserva');
+  function revisar() {
+    var r = reserva.getBoundingClientRect();
+    var sobreReserva = r.top < window.innerHeight && r.bottom > 0;
+    fijo.classList.toggle('visible', window.scrollY > 500 && !sobreReserva);
+  }
+  window.addEventListener('scroll', revisar, { passive: true });
+  revisar();
+})();
+</script>
 </body>
-
 </html>
