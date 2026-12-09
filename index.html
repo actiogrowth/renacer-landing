@@ -175,13 +175,15 @@ a { color: inherit; }
 .rueda { position: relative; width: min(100%, 420px); aspect-ratio: 1; margin: 0 auto; }
 .rueda .orbita { position: absolute; inset: 7%; border-radius: 50%; border: 1px solid var(--borde-fuerte); }
 .rueda .orbita.int { inset: 21%; border-style: dashed; border-color: var(--borde); }
-.rueda .giro { position: absolute; inset: 7%; border-radius: 50%; animation: girar 16s linear infinite; }
+.rueda .giro { position: absolute; inset: 7%; border-radius: 50%; will-change: transform; }
 .rueda .giro::before { content: ""; position: absolute; top: -5px; left: 50%; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--champan-claro); box-shadow: 0 0 14px 3px rgba(211, 189, 150, 0.55); }
-@keyframes girar { to { transform: rotate(360deg); } }
-.rueda .centro { position: absolute; inset: 31%; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; background: radial-gradient(circle at 40% 30%, #6A3643, var(--borgona-noche)); border: 1px solid var(--borde-fuerte); box-shadow: 0 20px 60px -20px rgba(0, 0, 0, 0.6); }
-.rueda .centro small { font-family: var(--serif); font-size: 12px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: var(--texto-suave); }
-.rueda .centro b { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(54px, 15vw, 78px); line-height: 1; color: var(--lino); }
-.rueda .nodo { position: absolute; transform: translate(-50%, -50%); padding: 7px 13px; border-radius: 999px; background: var(--borgona-hondo); border: 1px solid var(--borde-fuerte); font-size: 10.5px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--lino); white-space: nowrap; }
+.rueda .centro { position: absolute; inset: 31%; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 40% 30%, #6A3643, var(--borgona-noche)); border: 1px solid var(--borde-fuerte); box-shadow: 0 20px 60px -20px rgba(0, 0, 0, 0.6); }
+.rueda .centro small { position: absolute; left: 0; right: 0; text-align: center; padding-left: 0.3em; font-family: var(--serif); font-size: 12px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: var(--texto-suave); }
+.rueda .centro small:first-child { top: 17%; }
+.rueda .centro small:last-child { bottom: 17%; }
+.rueda .centro b { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(50px, 13vw, 72px); line-height: 1; color: var(--lino); font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; transform: translateX(-0.03em); }
+.rueda .nodo { position: absolute; transform: translate(-50%, -50%); padding: 7px 13px; border-radius: 999px; background: var(--borgona-hondo); border: 1px solid var(--borde-fuerte); font-size: 10.5px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--lino); white-space: nowrap; transition: background-color 380ms var(--suave), color 380ms var(--suave), border-color 380ms var(--suave), box-shadow 380ms var(--suave); }
+.rueda .nodo.encendido { background: var(--champan); border-color: var(--champan-claro); color: var(--tinta); box-shadow: 0 0 24px 4px rgba(211, 189, 150, 0.45); }
 .carril { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(250px, 80%); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; padding: 8px 22px 20px; margin: 34px -22px 0; scrollbar-width: none; }
 .carril::-webkit-scrollbar { display: none; }
 .carril > * { scroll-snap-align: center; }
@@ -709,6 +711,32 @@ a { color: inherit; }
     el.style.top = (50 + 43 * Math.sin(a)) + '%';
     rueda.appendChild(el);
   });
+  // Luz que recorre la órbita y enciende cada estímulo mientras pasa por él
+  var giro = rueda.querySelector('.giro');
+  var nodos = rueda.querySelectorAll('.nodo');
+  var quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var VUELTA = 16000, RANGO = 13, visible = true, inicio = null, pausa = 0;
+  function cuadro(ts) {
+    if (!visible) { inicio = null; return; }
+    if (inicio === null) inicio = ts - pausa;
+    var t = ts - inicio; pausa = t % VUELTA;
+    var ang = (t % VUELTA) / VUELTA * 360;
+    giro.style.transform = 'rotate(' + ang + 'deg)';
+    nodos.forEach(function (n, i) {
+      var d = Math.abs(ang - i * 360 / 7); d = Math.min(d, 360 - d);
+      n.classList.toggle('encendido', d < RANGO);
+    });
+    requestAnimationFrame(cuadro);
+  }
+  if (!quieto) {
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (e) {
+        var antes = visible; visible = e[0].isIntersecting;
+        if (visible && !antes) requestAnimationFrame(cuadro);
+      }).observe(rueda);
+    }
+    requestAnimationFrame(cuadro);
+  }
   // Botón fijo en celular: aparece al pasar el hero y se oculta sobre la reserva
   var fijo = document.getElementById('boton-fijo');
   var reserva = document.getElementById('reserva');
